@@ -1,20 +1,20 @@
-theme,title,venue,url,tags
-neurodev,MP-10 treatment for FOXP1 Syndrome,Advanced Science,https://scholar.google.com/citations?view_op=view_citation&hl=en&user=jDwhzckAAAAJ&citation_for_view=jDwhzckAAAAJ:d1gkVwhDpl0C,behavior;treatment;microglia;glia;therapy;synapse;IHC;FOXP1
-neurodev,FOXP1 is differentially active during development of murine vasopressin and oxytocin magnocellular neurons,iScience,https://doi.org/10.1016/j.isci.2026.115604,FOXP1;oxytocin;vasopressin;cells;IHC
-neurodev,Stress induces oxytocin-Gαi-dependent remodeling of astrocytes to shape neuronal response in the amygdala,Nature Communications,https://www.nature.com/articles/s41467-025-68114-4,oxytocin;behavior;amygdala;astrocytes;glia;stress;rat
-neurodev,Modeling Schaaf-Yang syndrome,Scientific Reports,https://doi.org/10.1038/s41598-025-20958-y,behavior;rat;SYS;MAGEL2
-neurodev,MAGEL2 (patho-)physiology and Schaaf-Yang syndrome,Developmental Medicine & Child Neurology,https://doi.org/10.1111/dmcn.16018,autism;SYS;MAGEL2;pathomechanism
-neurodev,Oxytocin system and OTR-expressing astrocytes in a mouse model of Prader-Willi syndrome,Journal of Neuroendocrinology,https://doi.org/10.1111/jne.13217,IHC;SYS;MAGEL2;Article
-neurodev,Mathematical models for the analysis of murine neonatal ultrasonic vocalizations,The Journal of the Acoustical Society of America,https://doi.org/10.1121/10.0030473,ML;compsci;mathematics;behavior;compbio
-neurodev,Models of Bosch-Boonstra-Schaaf optic atrophy syndrome reveal genotype phenotype correlations in brain structure and behavior,Disease Models & Mechanisms,https://doi.org/10.1242/dmm.052426,behavior;BBSOAS;NR2F1;genotype-phenotype
-mlmed,AI education for clinicians,eClinicalMedicine,https://doi.org/10.1016/j.eclinm.2024.102968,Review;education;AI;ML;medicine;framework;compbio
-mlmed,A Foundational Framework and Methodology for Personalized Early and Timely Diagnosis,arXiv,https://doi.org/10.48550/arXiv.2311.16195,AI;ML;diagnosis;early diagnosis; personalized medicine; causal ML
-mlmed,CliMB: An AI-enabled partner for clinical predictive modeling,arXiv,http://arxiv.org/abs/2410.03736,AI;ML;copilot;risk;prediction
-neurodeg,IL-4 treatment for spinal cord injury,Theranostics,http://dx.doi.org/10.7150/thno.123815,compbio;treatment;rat;omics
-mlmed,Digital Transformation in Medical Education (German),Hochschulforum Digitalisierung,https://hochschulforumdigitalisierung.de/wp-content/uploads/2023/11/HFD_AP_74_Medizin.pdf,Review;education;AI;ML;medicine;framework;compbio;digitization
-neurodev,Oxytocin facilitates social behavior of female rats via selective modulation of interneurons in the medial prefrontal cortex,Nature Communications,https://doi.org/10.1038/s41467-026-68347-x,oxytocin;rat;behavior;neuroscience
-neurodeg,Cell-projected Phenotypes Link Transcriptional and Phenotypic Heterogeneity in Alzheimer’s Disease,SSRN,https://dx.doi.org/10.2139/ssrn.6615879,compbio;single-cell;Alzheimer;neuroscience;ML
-neurodev,A Brain-Wide Atlas of Astrocytic Oxytocin Receptors,Advanced Science,https://doi.org/10.1002/advs.202518450,IHC;rat;mouse;astrocytes;glia;oxytocin
-neurodev,PEAK: a phenotype-based classification of genetic variants,Trends in Genetics,https://doi.org/10.1016/j.tig.2026.09.008,genotype-phenotype;therapy;ASO;;medicine;perspective;nomenclature
-neurodev,Magel2 deficiency drives microglial synaptic engulfment and alters neuron-microglia interactions in Prader-Willi syndrome,bioRxiv,https://doi.org/10.64898/2026.09.30.755583,MAGEL2;microglia;glia;synapse;IHC;single-cell;mouse
-neurodev,A blueprint for protein-centric genotype-phenotype investigations in single-exon disease genes applied to MAGEL2 and Schaaf-Yang syndrome,Genetics in Medicine,https://doi.org/10.1016/j.gim.2026.102829,MAGEL2;SYS;genotype-phenotype;compbio;medicine
+theme,title,venue,url,tags,author_role
+neurodev,MP-10 treatment for FOXP1 Syndrome,Advanced Science,https://scholar.google.com/citations?view_op=view_citation&hl=en&user=jDwhzckAAAAJ&citation_for_view=jDwhzckAAAAJ:d1gkVwhDpl0C,behavior;treatment;microglia;glia;therapy;synapse;IHC;FOXP1,
+neurodev,FOXP1 is differentially active during development of murine vasopressin and oxytocin magnocellular neurons,iScience,https://doi.org/10.1016/j.isci.2026.115604,FOXP1;oxytocin;vasopressin;cells;IHC,
+neurodev,Stress induces oxytocin-Gαi-dependent remodeling of astrocytes to shape neuronal response in the amygdala,Nature Communications,https://www.nature.com/articles/s41467-025-68114-4,oxytocin;behavior;amygdala;astrocytes;glia;stress;rat,
+neurodev,Modeling Schaaf-Yang syndrome,Scientific Reports,https://doi.org/10.1038/s41598-025-20958-y,behavior;rat;SYS;MAGEL2,
+neurodev,MAGEL2 (patho-)physiology and Schaaf-Yang syndrome,Developmental Medicine & Child Neurology,https://doi.org/10.1111/dmcn.16018,autism;SYS;MAGEL2;pathomechanism,first
+neurodev,Oxytocin system and OTR-expressing astrocytes in a mouse model of Prader-Willi syndrome,Journal of Neuroendocrinology,https://doi.org/10.1111/jne.13217,IHC;SYS;MAGEL2;Article,
+neurodev,Mathematical models for the analysis of murine neonatal ultrasonic vocalizations,The Journal of the Acoustical Society of America,https://doi.org/10.1121/10.0030473,ML;compsci;mathematics;behavior;compbio,
+neurodev,Models of Bosch-Boonstra-Schaaf optic atrophy syndrome reveal genotype phenotype correlations in brain structure and behavior,Disease Models & Mechanisms,https://doi.org/10.1242/dmm.052426,behavior;BBSOAS;NR2F1;genotype-phenotype,
+mlmed,AI education for clinicians,eClinicalMedicine,https://doi.org/10.1016/j.eclinm.2024.102968,Review;education;AI;ML;medicine;framework;compbio,first
+mlmed,A Foundational Framework and Methodology for Personalized Early and Timely Diagnosis,arXiv,https://doi.org/10.48550/arXiv.2311.16195,AI;ML;diagnosis;early diagnosis; personalized medicine; causal ML,first
+mlmed,CliMB: An AI-enabled partner for clinical predictive modeling,arXiv,http://arxiv.org/abs/2410.03736,AI;ML;copilot;risk;prediction,co-first
+neurodeg,IL-4 treatment for spinal cord injury,Theranostics,http://dx.doi.org/10.7150/thno.123815,compbio;treatment;rat;omics,
+mlmed,Digital Transformation in Medical Education (German),Hochschulforum Digitalisierung,https://hochschulforumdigitalisierung.de/wp-content/uploads/2023/11/HFD_AP_74_Medizin.pdf,Review;education;AI;ML;medicine;framework;compbio;digitization,
+neurodev,Oxytocin facilitates social behavior of female rats via selective modulation of interneurons in the medial prefrontal cortex,Nature Communications,https://doi.org/10.1038/s41467-026-68347-x,oxytocin;rat;behavior;neuroscience,
+neurodeg,Cell-projected Phenotypes Link Transcriptional and Phenotypic Heterogeneity in Alzheimer’s Disease,SSRN,https://dx.doi.org/10.2139/ssrn.6615879,compbio;single-cell;Alzheimer;neuroscience;ML,
+neurodev,A Brain-Wide Atlas of Astrocytic Oxytocin Receptors,Advanced Science,https://doi.org/10.1002/advs.202518450,IHC;rat;mouse;astrocytes;glia;oxytocin,
+neurodev,PEAK: a phenotype-based classification of genetic variants,Trends in Genetics,https://doi.org/10.1016/j.tig.2026.09.008,genotype-phenotype;therapy;ASO;;medicine;perspective;nomenclature,
+neurodev,Magel2 deficiency drives microglial synaptic engulfment and alters neuron-microglia interactions in Prader-Willi syndrome,bioRxiv,https://doi.org/10.64898/2026.09.30.755583,MAGEL2;microglia;glia;synapse;IHC;single-cell;mouse,
+neurodev,A blueprint for protein-centric genotype-phenotype investigations in single-exon disease genes applied to MAGEL2 and Schaaf-Yang syndrome,Genetics in Medicine,https://doi.org/10.1016/j.gim.2026.102829,MAGEL2;SYS;genotype-phenotype;compbio;medicine,first
