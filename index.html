@@ -673,13 +673,7 @@
     const graphEdgeColor = getComputedStyle(document.documentElement).getPropertyValue('--graph-edge').trim() || 'rgba(148,163,184,0.5)';
 
     async function loadFromCSV(){
-      const SHEET_ID = '1-8lNuUl9Fctp99U6mb2JrDR9Ct8Amf6TgmkyxhrJdRw';
-      const SHEET_NAME = 'papers-for-website';
-      const urls = [
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?output=csv`,
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`,
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`
-      ];
+      const urls = ['papers.csv'];
       let lastErr = null;
       for(const url of urls){
         try{
@@ -701,7 +695,7 @@
       if(svgEl){
         const warn = document.createElement('div');
         warn.style.cssText = 'position:absolute;inset:12px;border:2px dashed #ccc;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#737373;background:rgba(255,255,255,0.8);';
-        warn.textContent = 'Could not load research data. Check Google Sheets sharing.';
+        warn.textContent = 'Could not load research data. Check papers.csv.';
         const holder = document.querySelector('#research .graphCard');
         if(holder) holder.appendChild(warn);
       }
