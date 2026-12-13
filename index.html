@@ -427,6 +427,12 @@
       color: rgba(255,255,255,0.95);
       margin: 0;
     }
+    .paper-tooltip .tooltip-venue {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.3rem;
+    }
     .paper-tooltip .tooltip-hint {
       font-size: 0.75rem;
       color: rgba(255,255,255,0.55);
@@ -685,7 +691,7 @@
               if(!id) return;
               themes[id] = themes[id] || { id, color: themeColor[id]||'#888', papers: [] };
               const tags = (r.tags||'').split(';').map(s=>s.trim()).filter(Boolean);
-              themes[id].papers.push({ title: r.title?.trim(), url: r.url?.trim(), tags });
+              themes[id].papers.push({ title: r.title?.trim(), venue: (r.venue||'').trim(), url: r.url?.trim(), tags });
             });
             return { themes: Object.values(themes), source:url };
           }
@@ -708,7 +714,7 @@
       const RESEARCH = await loadFromCSV();
       const nodesData = [];
       RESEARCH.themes.forEach(theme => {
-        theme.papers.forEach((p,idx)=> nodesData.push({ id: `${theme.id}_${idx}`, theme: theme.id, color: theme.color, title: p.title, url: p.url, tags: p.tags||[] }));
+        theme.papers.forEach((p,idx)=> nodesData.push({ id: `${theme.id}_${idx}`, theme: theme.id, color: theme.color, title: p.title, venue: p.venue, url: p.url, tags: p.tags||[] }));
       });
       const linksData = [];
       for(let i=0;i<nodesData.length;i++){
@@ -744,8 +750,10 @@
         clearTimeout(hideTooltipTimer);
         hideTooltipTimer = null;
         const label = themeLabels[d.theme] || d.theme;
-        const title = (d.title || 'Paper').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        tooltipEl.innerHTML = '<div class="tooltip-theme">' + label + '</div><div class="tooltip-title">' + title + '</div><div class="tooltip-hint">' + (isMobile() ? 'Tap to open' : 'Click to open') + '</div>';
+        const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const title = esc(d.title || 'Paper');
+        const venue = d.venue ? '<div class="tooltip-venue">' + esc(d.venue) + '</div>' : '';
+        tooltipEl.innerHTML = '<div class="tooltip-theme">' + label + '</div><div class="tooltip-title">' + title + '</div>' + venue + '<div class="tooltip-hint">' + (isMobile() ? 'Tap to open' : 'Click to open') + '</div>';
         tooltipEl.style.display = 'block';
         tooltipEl.style.visibility = 'hidden';
         tooltipEl.style.pointerEvents = 'auto';
