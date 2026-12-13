@@ -56,17 +56,21 @@
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
     .hero-typewriter {
+      position: relative;
       font-size: clamp(1rem, 2.2vw, 1.35rem);
       font-weight: 400;
       text-align: center;
       max-width: 42ch;
       margin: 0 auto 2rem;
-      min-height: 2.6em;
       line-height: 1.5;
     }
+    /* Invisible copy of the full sentence reserves the final height, so the
+       photo above does not jump when the typed text wraps to a new line. */
+    .hero-typewriter .tw-ghost { visibility: hidden; }
+    .hero-typewriter .tw-live { position: absolute; inset: 0; }
     .hero-typewriter .cursor {
       display: inline-block;
       width: 2px;
@@ -570,7 +574,7 @@
         <li class="item"><b>Becoming a clinician scientist</b> in human genetics.</li>
         <li class="item"><b>SITUS INVERSUS</b>, peer-teaching for medical students in podcast format.</li>
         <li class="item"><b>Building a think-tank for reality-centric clinical AI</b> with the van der Schaar Lab.</li>
-        <li class="item"><b>Final year of medical school (currently Neurology elective at Oxford University).</li>
+        <li class="item"><b>Final year of medical school</b>.</li>
       </ul>
       <div class="floating-buttons" aria-label="Projects and links">
         <a href="https://tim-schubert-mfap.share.connect.posit.cloud/" target="_blank" rel="noopener" aria-label="MfAP — Molecular feature Association Pipeline">
@@ -608,13 +612,18 @@
       const text = "Hey! I'm Tim, an MD/PhD Student who is fascinated by brains, genes, and data.";
       let i = 0;
       const speed = 45;
+      el.innerHTML = '<span class="tw-ghost" aria-hidden="true"></span><span class="tw-live"></span>';
+      const ghost = el.querySelector('.tw-ghost');
+      ghost.textContent = text;
+      ghost.insertAdjacentHTML('beforeend', '<span class="cursor"></span>');
+      const live = el.querySelector('.tw-live');
       function type() {
         if (i < text.length) {
-          el.innerHTML = text.slice(0, i + 1) + '<span class="cursor" aria-hidden="true"></span>';
+          live.innerHTML = text.slice(0, i + 1) + '<span class="cursor" aria-hidden="true"></span>';
           i++;
           setTimeout(type, speed);
         } else {
-          el.innerHTML = text + '<span class="cursor" aria-hidden="true"></span>';
+          live.innerHTML = text + '<span class="cursor" aria-hidden="true"></span>';
           if (heroArrow) setTimeout(() => {
             heroArrow.classList.add('arrow-bounce');
             heroArrow.addEventListener('animationend', () => heroArrow.classList.remove('arrow-bounce'), { once: true });
