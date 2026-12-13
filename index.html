@@ -852,11 +852,19 @@
           doHide();
         }
       }
+      // Opens a paper at most once per click, even if several handlers fire for it
+      let lastOpen = { url: null, t: 0 };
+      function openPaper(url, target){
+        const now = Date.now();
+        if (url === lastOpen.url && now - lastOpen.t < 1000) return;
+        lastOpen = { url, t: now };
+        window.open(url, target);
+      }
       tooltipEl.addEventListener('click', (e) => {
         e.stopPropagation();
         const url = tooltipEl.dataset.url;
         if (url) {
-          window.open(url, '_blank');
+          openPaper(url, '_blank');
           
           hideTooltip();
           if (typeof window.__armedNode !== 'undefined') window.__armedNode = null;
@@ -961,7 +969,7 @@
             if (window.__armedNode === d.id) {
               window.__armedNode = null;
               hideTooltip();
-              if (d.url) window.open(d.url, '_blank');
+              if (d.url) openPaper(d.url, '_blank');
               window.__justOpenedInDragend = true;
             } else {
               window.__armedNode = d.id;
@@ -975,7 +983,7 @@
               links.attr('stroke-opacity', e=> (e.source.id===d.id || e.target.id===d.id)? 0.85 : 0.25);
             }
           } else if (dist < 8 && !mobile && d.url) {
-            window.open(d.url, '_blank');
+            openPaper(d.url, '_blank');
           } else if (dist >= 8) {
             nodes.attr('opacity', 1).attr('stroke-width', 2);
             links.attr('stroke-opacity', 0.55);
@@ -1010,11 +1018,12 @@
         })
         .on('click', (event, d)=>{
           const isMobile = window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth <= 820;
-          if(!isMobile){ if(d.url) window.open(d.url, '_blank'); return; }
+          // Desktop: the drag handler's end event already opened the paper
+          if(!isMobile) return;
           if (window.__justOpenedInDragend) { window.__justOpenedInDragend = false; return; }
           if (window.__justShowedTooltip && window.__armedNode === d.id) { window.__justShowedTooltip = false; return; }
           window.__armedNode = window.__armedNode || null;
-          if(window.__armedNode === d.id){ window.__armedNode = null; hideTooltip(); if(d.url) window.open(d.url, '_blank'); return; }
+          if(window.__armedNode === d.id){ window.__armedNode = null; hideTooltip(); if(d.url) openPaper(d.url, '_blank'); return; }
           window.__armedNode = d.id;
           showTooltip(event, d);
           const neigh = new Set([d.id]);
